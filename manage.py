@@ -2,15 +2,11 @@
 """Django's command-line utility for administrative tasks."""
 import os
 import sys
-from pathlib import Path
 
 
 def main():
     """Run administrative tasks."""
-    # Use the complete shop project as the default entry point.
-    project_dir = Path(__file__).resolve().parent / "fashionstore"
-    sys.path.insert(0, str(project_dir))
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'fashionstore.settings')
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'ladies_jeans.settings')
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:
