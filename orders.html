@@ -1,0 +1,47 @@
+{% extends 'store/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container py-5">
+
+    <h1 class="mb-5">
+        My Orders
+    </h1>
+
+    {% for order in orders %}
+
+    <div class="order-box">
+
+        <h4>
+            Order #{{ order.id }}
+        </h4>
+
+        <p>
+            Date:
+            {{ order.created_at|date:"d M Y" }}
+        </p>
+
+        <p>
+            Total:
+            <strong>
+                ₹{{ order.total_amount }}
+            </strong>
+        </p>
+
+        <span class="badge bg-dark">
+            {{ order.status }}
+        </span>
+
+    </div>
+
+    {% empty %}
+
+    <p>
+        You haven't placed any orders yet.
+    </p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

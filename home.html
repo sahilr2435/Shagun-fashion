@@ -1,0 +1,117 @@
+{% extends 'store/base.html' %}
+{% load static %}
+{% block content %}
+
+<section class="hero">
+
+    <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel" data-bs-ride="1000">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src={% static 'image/shagun-fashion1.jpg' %} class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src={% static 'image/banner3.1.jpg' %} class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src={% static 'image/banner2.1.jpg' %} class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src={% static 'image/home-banner1.jpg' %} class="d-block w-100" alt="...">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+</section>
+
+
+<div class="d-grid gap-2">
+  <button class="btn btn-dark" type="button">Shop Now</button>
+</div>
+
+
+
+
+<section class="container py-5">
+
+    <div class="text-center mb-5 fst-italic">
+
+        <h2>---Shop By Color---</h2>
+
+    </div>
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+  <div class="col">
+    <div class="card jeans-card">
+      <img src="/media/products/blue-jeans.jpg" class="card-img-top jeans-card-img" alt="Blue jeans">
+      <div class="card-body">
+        <h5 class="card-title">Blue</h5>
+         </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card jeans-card">
+      <img src="/media/products/ice-blue-jeans.jpg" class="card-img-top jeans-card-img" alt="Ice Blue">
+      <div class="card-body">
+        <h5 class="card-title">Ice Blue</h5>
+         </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card jeans-card myhover">
+      <img src="/media/products/black.jpg" class="card-img-top jeans-card-img" alt="Black">
+      <div class="card-body">
+        <h5 class="card-title">Black</h5>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card jeans-card">
+      <img src="/media/products/grey.jpg" class="card-img-top jeans-card-img" alt="Grey">
+      <div class="card-body">
+        <h5 class="card-title">Grey</h5>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="row g-4">
+
+        {% for category in categories %}
+
+        <div class="col-md-4">
+
+            <div class="category-card">
+
+                <h3>{{ category.name }}</h3>
+
+                <a
+                href={% url 'products' %}?category={{ category.id }}
+                class="btn btn-dark">
+
+                    Explore
+
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+<div class="para">
+  <div class="fw-bold fst-italic text-center">
+    <p>
+    Shagun Fashion is a modern and stylish online fashion website designed to offer trendy, comfortable, and versatile clothing for everyday wear. The website features a clean and elegant layout with attractive product showcases, highlighting collections such as straight-fit jeans in timeless colors and premium denim fabrics. It emphasizes quality, comfort, durability, and effortless style. With its visually appealing design, clear product presentation, and simple shopping experience, Shagun Fashion creates a professional and welcoming platform for customers looking for fashionable everyday clothing.
+  </p>
+</div>
+</div>
+{% endblock %}

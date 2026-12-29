@@ -1,0 +1,103 @@
+{% extends 'store/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container py-5">
+
+    <h1 class="mb-4">
+        Checkout
+    </h1>
+
+    <div class="row">
+
+        <div class="col-md-7">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <input
+                name="full_name"
+                class="form-control mb-3"
+                placeholder="Full Name"
+                required>
+
+                <input
+                name="email"
+                type="email"
+                class="form-control mb-3"
+                placeholder="Email"
+                required>
+
+                <input
+                name="phone"
+                class="form-control mb-3"
+                placeholder="Phone Number"
+                required>
+
+                <textarea
+                name="address"
+                class="form-control mb-3"
+                placeholder="Full Address"
+                required></textarea>
+
+                <input
+                name="city"
+                class="form-control mb-3"
+                placeholder="City"
+                required>
+
+                <input
+                name="pincode"
+                class="form-control mb-3"
+                placeholder="Pincode"
+                required>
+
+                <button
+                class="btn btn-dark btn-lg">
+
+                    Place Order
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <div class="col-md-5">
+
+            <div class="checkout-box">
+
+                <h3>
+                    Order Summary
+                </h3>
+
+                {% for item in items %}
+
+                <p>
+                    {{ item.product.name }}
+                    × {{ item.quantity }}
+
+                    <span class="float-end">
+                        ₹{{ item.total_price }}
+                    </span>
+                </p>
+
+                {% endfor %}
+
+                <hr>
+
+                <h4>
+                    Total: ₹{{ total }}
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

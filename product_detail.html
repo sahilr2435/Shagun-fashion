@@ -1,0 +1,87 @@
+{% extends 'store/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row align-items-center">
+
+        <div class="col-md-6">
+
+            <img
+            src={{ product.image.url }}
+            class="img-fluid product-detail-img">
+
+        </div>
+
+
+        <div class="col-md-6">
+
+            <h1>
+                {{ product.name }}
+            </h1>
+
+            <p class="rating">
+                ★ {{ product.rating }}/5
+            </p>
+
+            <p>
+                {{ product.description }}
+            </p>
+
+            <h3 class="price">
+                ₹{{ product.final_price }}
+            </h3>
+
+            <p>
+                <strong>Sizes:</strong>
+                {{ product.sizes }}
+            </p>
+
+            <p>
+                <strong>Colors:</strong>
+                {{ product.colors }}
+            </p>
+
+            <p>
+                <strong>Stock:</strong>
+                {{ product.stock }}
+            </p>
+
+            {% if user.is_authenticated %}
+
+            <a
+            href="{% url 'add_to_cart' product.id %}"
+            class="btn btn-dark btn-lg">
+
+                Add To Cart
+
+            </a>
+
+            <a
+            href="{% url 'add_wishlist' product.id %}"
+            class="btn btn-outline-dark btn-lg">
+
+                ♡ Wishlist
+
+            </a>
+
+            {% else %}
+
+            <a
+            href="{% url 'login' %}"
+            class="btn btn-dark">
+
+                Login to Purchase
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
