@@ -1,0 +1,4 @@
+-r
+Django>=5.2,<6.2
+Pillow>=10.0
+mysqlclient>=2.2; sys_platform == "win32"
